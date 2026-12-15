@@ -257,8 +257,8 @@ image, deploying and running one phase at a time. `e2e:odh` runs all ODH
 scenarios; `e2e:odh:full` runs all feature-enabled binaries except the
 managed-only binary in its shared phase, followed by that binary in managed
 mode. Phase JUnit files are named `e2e-odh-<tier>-<phase>.xml`; the entrypoint
-merges them into `e2e-odh-<tier>-xunit.xml` for Jenkins discovery and
-`e2e-odh-<tier>.html` in `results/`.
+merges them into `agent-ops_xunit.xml` with one `agent-ops` suite for
+Jenkins discovery and `e2e-odh-<tier>.html` in `results/`.
 
 ### Every `e2e:odh*` task runs the image provenance check
 
@@ -398,10 +398,10 @@ use distinct values across parallel invocations. The entrypoint exports
 `OPENSHELL_E2E_RUN_ID` and the derived names so future Python test modes can
 reuse the same invocation identity. The image writes
 phase reports named `e2e-odh-<tier>-<phase>.xml`, then merges them into
-`e2e-odh-<tier>-xunit.xml` and `e2e-odh-<tier>.html` in `results/`.
-Missing phase reports are skipped, so reports from completed phases remain
-available after a later deployment or preflight failure; the task still exits
-with the failure status.
+`agent-ops_xunit.xml` and `e2e-odh-<tier>.html` in `results/`.
+Missing phase reports become failure testcases, so Jenkins can show deployment
+and preflight failures alongside results from completed phases. The task still
+exits with the failure status.
 
 Konflux automation creates the Tekton YAML files for the e2e image.
 
